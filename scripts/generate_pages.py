@@ -4,25 +4,25 @@ from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parents[1]
 GROUPS = [
-    ("Insurance", "insurance", [
+    ("Insurance", "Insurance", [
         ("Life Insurance", "life-insurance", "Explore life cover for your family’s financial needs."),
         ("Motor Insurance", "motor-insurance", "Enquire about cover for cars, bikes and commercial vehicles."),
         ("Health Insurance", "health-insurance", "Explore health cover options for individuals and families."),
-        ("General Insurance", "general-insurance", "Discuss general insurance options for your assets and needs."),
+        ("General Insurance", "general-insurance", "Discuss general Insurance options for your assets and needs."),
         ("Travel Insurance", "travel-insurance", "Ask about travel cover for your upcoming trips.")]),
     ("Loans", "loans", [
         ("Personal Loan", "personal-loan", "Enquire about personal borrowing options."),
         ("Home Loan", "home-loan", "Explore financing options for your home."),
         ("Business Loan", "business-loan", "Discuss funding options for business needs."),
         ("Property Loan", "property-loan", "Explore property-backed financing enquiries.")]),
-    ("Wealth", "wealth", [
+    ("Wealth", "Wealth", [
         ("Mutual Funds", "mutual-funds", "Mutual fund enquiries in partnership with NJ Wealth. Investments are subject to market risks.")]),
     ("GST Suvidha Kendra", "gst-suvidha-kendra", [
         ("GST Online Services", "gst-online-services", "Enquire about GST registration, returns and filing, ITR filing, PAN, DSC, banking, utility bill payments and micro ATM services."),
         ("Retail Franchise", "retail-franchise", "Enquire about appointment as a GST Suvidha Kendra retailer in Khurda District.")]),
     ("Safety Solutions", "safety-solutions", [
-        ("Kaizen AI Eco Safety Solutions", "ai-eco-safety", "Explore car parking and accident alerts, bike safety, smart doorbells, child and senior safety, mobile SOS and location alerts. Distributor and retail franchise enquiries are welcome across Odisha."),
-        ("Nek Insan Safety", "nek-insan-safety", "Enquire about safety solutions for vehicles, families, belongings and homes.")])
+        ("Kaizen AI Eco Safety Solutions", "ai-eco-safety", "Explore car parking and accident alerts, bike safety, smart doorbells, child and senior safety, mobile SOS and location alerts. Distributor and Retail Franchise enquiries are welcome across Odisha."),
+        ("Nek Insan Safety", "nek-insan-safety", "Enquire about Safety Solutions for vehicles, families, belongings and homes.")])
 ]
 ALL = [(name, slug, desc) for _, _, entries in GROUPS for name, slug, desc in entries]
 PHONE = '9078443488'
@@ -35,12 +35,12 @@ def e(s):
 def header():
     links = ''.join(f'<a href="/{slug}/">{e(name)}</a>' for name, slug, _ in ALL)
     return f'''<div class="topline"><span>Odisha · Khurda District</span><a href="tel:+91{PHONE}">Call +91 {PHONE} ↗</a></div>
-    <header class="header"><a class="brand" href="/"><span class="brand-mark">K</span><span><b>Kaizen Finserv</b><small>FINANCIAL &amp; SAFETY SOLUTIONS</small></span></a>
+    <header class="header"><a class="brand" href="/"><span class="brand-mark">K</span><span><b>Kaizen Finserv</b><small>FINANCIAL &amp; Safety Solutions</small></span></a>
     <button class="menu-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Open navigation">☰</button>
     <nav id="main-nav" class="nav"><a href="/">Home</a><a href="/about-us/">About</a><details class="nav-dropdown"><summary>Services ⌄</summary><div>{links}</div></details><a href="/contact/">Contact</a><a class="nav-apply" href="/apply-now/">Enquire ↗</a></nav></header>'''
 
 def footer():
-    return f'''<footer class="footer"><div class="footer-grid wrap"><div><a class="brand brand-light" href="/"><span class="brand-mark">K</span><span><b>Kaizen Finserv</b><small>FINANCIAL &amp; SAFETY SOLUTIONS</small></span></a><p>Financial services and safety solutions in Odisha.</p></div>
+    return f'''<footer class="footer"><div class="footer-grid wrap"><div><a class="brand brand-light" href="/"><span class="brand-mark">K</span><span><b>Kaizen Finserv</b><small>FINANCIAL &amp; Safety Solutions</small></span></a><p>Financial Services and Safety Solutions in Odisha.</p></div>
     <div><b class="footer-label">SERVICES</b>{''.join(f'<a href="/{s}/">{e(n)}</a>' for n,s,_ in GROUPS)}</div>
     <div><b class="footer-label">CONTACT</b><a href="tel:+91{PHONE}">+91 {PHONE}</a><a href="https://wa.me/91{SECOND}">WhatsApp +91 {SECOND}</a><a href="mailto:{EMAIL}">{EMAIL}</a><span>Odisha, India</span><span>Khurda District · Bhubaneswar · Angul</span></div>
     <div><b class="footer-label">INFORMATION</b><a href="/about-us/">About us</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy policy</a><a href="/terms-and-conditions/">Terms</a><a href="/disclaimer/">Disclaimer</a></div></div>
@@ -85,41 +85,41 @@ def cta():
 
 def home():
     body = f'''<section class="home-hero wrap"><div class="home-copy"><div class="eyebrow"><i></i> KAIZEN FINSERV · ODISHA</div>
-    <h1>Financial services.<br><em>Safety solutions.</em></h1><p>Explore insurance, loans, mutual funds and GST online services with Kaizen Finserv. Enquire about distributor and retail franchise opportunities across Odisha.</p>
+    <h1>Financial Services.<br><em>Safety Solutions.</em></h1><p>Explore Insurance, Loans, Mutual Funds and GST Online Services with Kaizen Finserv. Enquire about Distributor and Retail Franchise opportunities across Odisha.</p>
     <div class="hero-actions"><a class="button" href="/apply-now/">Make an enquiry ↗</a><a class="button button-outline" href="tel:+91{PHONE}">Call {PHONE}</a></div>
-    <div class="mini-proof"><b>Khurda District</b><span>GST Suvidha Kendra retailer appointments</span></div></div>
+    <div class="mini-proof"><b>Khurda District</b><span>GST Suvidha Kendra Retailer Appointments</span></div></div>
     <div class="home-visual"><img src="/assets/kaizen-clean-1.webp" alt="Kaizen Finserv services and contact poster" fetchpriority="high"></div></section>
-    <section class="intro-band"><div class="wrap intro-inner"><span class="block-kicker">OUR SERVICES</span><p>Insurance, lending, wealth, GST services and safety solutions.</p><a href="#services">Explore services ↗</a></div></section>
+    <section class="intro-band"><div class="wrap intro-inner"><span class="block-kicker">OUR SERVICES</span><p>Insurance, Lending, Wealth, GST Services and Safety Solutions.</p><a href="#services">Explore Services ↗</a></div></section>
     <section class="home-services wrap" id="services"><div class="section-head"><div><div class="eyebrow"><i></i> EXPLORE</div><h2>Our <em>services.</em></h2></div></div>'''
     for group, slug, entries in GROUPS:
         body += f'<div class="group-heading" id="{slug}"><h3>{e(group)}</h3></div>' + cards([(group,*item) for item in entries])
     body += '''</section>
     <section class="feature-section"><div class="wrap feature-grid">
       <div class="feature-image"><img src="/assets/kaizen-clean-3.webp" alt="Kaizen Finserv GST Suvidha Kendra retailer poster" loading="lazy"></div>
-      <div><div class="eyebrow"><i></i> KHURDA DISTRICT</div><h2>GST Suvidha Kendra &amp; retail franchise</h2>
-      <p>Explore online services for individuals and businesses, or enquire about becoming a retail franchise partner in Khurda District.</p>
+      <div><div class="eyebrow"><i></i> KHURDA DISTRICT</div><h2>GST Suvidha Kendra &amp; Retail Franchise</h2>
+      <p>Explore online services for individuals and businesses, or enquire about becoming a Retail Franchise partner in Khurda District.</p>
       <ul class="feature-list"><li>GST registration, returns and filing</li><li>ITR filing, PAN and DSC services</li><li>Banking, utility bill payments and micro ATM enquiries</li></ul>
-      <a class="button" href="/gst-suvidha-kendra/">Explore GST services ↗</a> <a class="button button-outline" href="/retail-franchise/">Retail franchise ↗</a></div>
+      <a class="button" href="/gst-suvidha-kendra/">Explore GST Services ↗</a> <a class="button button-outline" href="/retail-franchise/">Retail Franchise ↗</a></div>
     </div></section>
     <section class="feature-section safety-feature"><div class="wrap feature-grid">
-      <div><div class="eyebrow"><i></i> ACROSS ODISHA</div><h2>Safety solutions for homes, families and vehicles</h2>
-      <p>Explore Kaizen AI Eco Safety Solutions and Nek Insan Safety offerings. Distributor and retail franchise enquiries are welcome across Odisha.</p>
+      <div><div class="eyebrow"><i></i> ACROSS ODISHA</div><h2>Safety Solutions for homes, families and vehicles</h2>
+      <p>Explore Kaizen AI Eco Safety Solutions and Nek Insan Safety offerings. Distributor and Retail Franchise enquiries are welcome across Odisha.</p>
       <ul class="feature-list"><li>Car parking and accident alerts</li><li>Bike safety and smart doorbells</li><li>Child and senior safety, mobile SOS and location alerts</li></ul>
-      <a class="button" href="/safety-solutions/">Explore safety solutions ↗</a></div>
+      <a class="button" href="/safety-solutions/">Explore Safety Solutions ↗</a></div>
       <div class="feature-image"><img src="/assets/kaizen-clean-5.webp" alt="Kaizen AI Eco Safety Solutions poster" loading="lazy"></div>
     </div></section>
     <section class="home-services wrap"><div class="eyebrow"><i></i> GETTING STARTED</div><h2>How to enquire</h2>
-    <div class="steps-grid"><article><b>01</b><h3>Choose a service</h3><p>Browse insurance, loans, mutual funds, GST services or safety solutions.</p></article>
+    <div class="steps-grid"><article><b>01</b><h3>Choose a service</h3><p>Browse Insurance, loans, Mutual Funds, GST Services or Safety Solutions.</p></article>
     <article><b>02</b><h3>Share your details</h3><p>Tell us your name, location and what you would like to discuss through WhatsApp.</p></article>
     <article><b>03</b><h3>Discuss next steps</h3><p>Contact our team to understand requirements, availability and applicable terms.</p></article></div>
     <a class="button" href="/apply-now/">Start an enquiry ↗</a></section>
     '''
-    body += '''<section class="coverage"><div class="wrap coverage-inner"><span class="coverage-pin">⌖</span><div><div class="block-kicker">SERVICE AREA</div><h2>Across <em>Odisha.</em></h2><p>Safety Solutions distributor and retail franchise enquiries throughout Odisha. GST Suvidha Kendra retailer appointments in Khurda District.</p></div><a class="button button-gold" href="/retail-franchise/">Retailer enquiries ↗</a></div></section>
+    body += '''<section class="coverage"><div class="wrap coverage-inner"><span class="coverage-pin">⌖</span><div><div class="block-kicker">SERVICE AREA</div><h2>Across <em>Odisha.</em></h2><p>Safety Solutions Distributor and Retail Franchise enquiries throughout Odisha. GST Suvidha Kendra Retailer Appointments in Khurda District.</p></div><a class="button button-gold" href="/retail-franchise/">Retailer enquiries ↗</a></div></section>
     <section class="home-posters wrap"><div class="section-head"><div><div class="eyebrow"><i></i> KAIZEN FINSERV</div><h2>Service <em>posters.</em></h2></div></div><div class="poster-grid">'''
-    for i, label in enumerate(["Financial services", "Loan services", "GST Suvidha Kendra", "Financial services", "AI Eco Safety Solutions", "Vehicle safety", "Nek Insan Safety"],1):
+    for i, label in enumerate(["Financial Services", "Loan Services", "GST Suvidha Kendra", "Financial Services", "AI Eco Safety Solutions", "Vehicle Safety", "Nek Insan Safety"],1):
         body += f'<a class="poster-item" href="/assets/kaizen-clean-{i}.webp" target="_blank" rel="noopener"><img src="/assets/kaizen-clean-{i}.webp" alt="{e(label)}" loading="lazy"><span>{e(label)} ↗</span></a>'
     body += '</div><p class="fineprint">Promotional posters are provided for information. Product terms and eligibility vary. Earnings are not guaranteed.</p></section>' + cta()
-    return shell("Financial Services & Safety Solutions in Odisha", "Kaizen Finserv insurance, loans, mutual funds, GST Suvidha Kendra and safety solutions in Odisha.", body)
+    return shell("Financial Services & Safety Solutions in Odisha", "Kaizen Finserv Insurance, loans, Mutual Funds, GST Suvidha Kendra and Safety Solutions in Odisha.", body)
 
 def form(selected=""):
     options = ''.join(f'<option{" selected" if n == selected else ""}>{e(n)}</option>' for n,_,_ in ALL) + '<option>Distributor / Retail Franchise</option>'
@@ -139,18 +139,18 @@ def main():
     for group, slug, entries in GROUPS:
         write(slug, page(group, f'Explore {group} services from Kaizen Finserv.', cards([(group,*item) for item in entries]) + cta()))
     for slug, title, lead in [
-        ('about-us','About Kaizen Finserv','Kaizen Finserv offers financial services, GST online services and safety solutions in Odisha.'),
+        ('about-us','About Kaizen Finserv','Kaizen Finserv offers Financial Services, GST Online Services and Safety Solutions in Odisha.'),
         ('contact','Contact us',f'Call +91 {PHONE}, WhatsApp +91 {SECOND}, or email {EMAIL} for service and franchise enquiries.'),
         ('apply-now','Make an enquiry','Choose a service and share your requirements with our team.'),
         ('faq','Frequently asked questions','Find answers about Kaizen Finserv services.'),
         ('privacy-policy','Privacy policy','Enquiry details are shared with our team when you choose to send your WhatsApp message. Please avoid sharing sensitive documents or passwords.'),
         ('terms-and-conditions','Terms and conditions','Services are subject to applicable eligibility, provider terms and availability.'),
-        ('disclaimer','Disclaimer','Loan approval and insurance cover depend on provider assessment and terms. Mutual fund investments are subject to market risks. Read all relevant documents before investing.')]:
+        ('disclaimer','Disclaimer','Loan approval and Insurance cover depend on provider assessment and terms. Mutual fund investments are subject to market risks. Read all relevant documents before investing.')]:
         extra = f'<section class="apply-page-form">{form()}</section>' if slug in ('contact','apply-now') else ''
         if slug == 'contact':
             extra = f'<p><a href="mailto:{EMAIL}">Email {EMAIL}</a></p>' + extra
         if slug == 'faq':
-            extra = '<div class="faq-list"><details><summary>Where can I enquire about a franchise?</summary><p>Distributor and retail franchise enquiries are welcome across Odisha. GST retailer appointments focus on Khurda District.</p></details><details><summary>Is loan approval guaranteed?</summary><p>Approval depends on the lender’s assessment and terms.</p></details></div>'
+            extra = '<div class="faq-list"><details><summary>Where can I enquire about a franchise?</summary><p>Distributor and Retail Franchise enquiries are welcome across Odisha. GST Retailer Appointments focus on Khurda District.</p></details><details><summary>Is loan approval guaranteed?</summary><p>Approval depends on the lender’s assessment and terms.</p></details></div>'
         if slug == 'about-us':
             extra = cards([(g,n,s,d) for g,_,entries in GROUPS for n,s,d in entries])
         write(slug, page(title, lead, extra))
