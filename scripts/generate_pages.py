@@ -1,6 +1,7 @@
 from pathlib import Path
 from html import escape
 from urllib.parse import quote
+import re
 
 ROOT = Path(__file__).resolve().parents[1]
 GROUPS = [
@@ -131,8 +132,19 @@ def form(selected=""):
 def page(title, lead, body=''):
     return shell(title, lead, f'''<section class="simple-hero wrap"><div class="crumb"><a href="/">Home</a> / {e(title)}</div><div class="eyebrow"><i></i> KAIZEN FINSERV</div><h1>{e(title)}</h1><p>{e(lead)}</p></section><div class="wrap page-content">{body}</div>''')
 
+# Capitalize visible words while preserving email addresses, entities and abbreviations.
+def capitalize_service_names(document):
+    token = re.compile(r"[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}|&(?:[A-Za-z]+|#\d+|#x[\da-fA-F]+);|(?<![\w’'])[A-Za-z][A-Za-z0-9]*")
+    def capitalize_word(match):
+        word = match.group()
+        if '@' in word or word.startswith('&'):
+            return word
+        return word[0].upper() + word[1:]
+    parts = re.split(r'(<[^>]*>)', document)
+    return ''.join(part if part.startswith('<') else token.sub(capitalize_word, part) for part in parts)
+
 def main():
-    (ROOT/'index.html').write_text(home())
+    (ROOT/'index.html').write_text(capitalize_service_names(home()))
     for name, slug, desc in ALL:
         body = f'<section class="service-detail"><img src="{service_image(slug)}" alt="{e(name)}"><div><h2>Enquire about {e(name)}</h2><p>{e(desc)}</p>{enquiry_button(name)}</div></section>'
         write(slug, page(name, desc, body))
@@ -161,7 +173,7 @@ def main():
 def write(slug, content):
     directory = ROOT / slug
     directory.mkdir(exist_ok=True)
-    (directory/'index.html').write_text(content)
+    (directory/'index.html').write_text(capitalize_service_names(content))
 
 if __name__ == '__main__':
     main()
