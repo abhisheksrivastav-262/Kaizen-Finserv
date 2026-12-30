@@ -10,7 +10,11 @@ GROUPS = [
         ("Motor Insurance", "motor-insurance", "Enquire about cover for cars, bikes and commercial vehicles."),
         ("Health Insurance", "health-insurance", "Explore health cover options for individuals and families."),
         ("General Insurance", "general-insurance", "Discuss general Insurance options for your assets and needs."),
-        ("Travel Insurance", "travel-insurance", "Ask about travel cover for your upcoming trips.")]),
+        ("Travel Insurance", "travel-insurance", "Ask about travel cover for your upcoming trips."),
+        ("Term Plans", "term-plans", "Help protect your family’s financial future with life cover for a chosen term. Explore cover amounts, premiums and policy options to suit your needs."),
+        ("Pension Plans", "pension-plans", "Plan ahead for retirement with options designed to provide an income in later years. Enquire about contribution periods, payout choices and annuity terms."),
+        ("Guaranteed Return Plans", "guaranteed-return-plans", "Explore savings-oriented insurance plans with benefits specified in the policy. Understand the guaranteed amounts, premium schedule and conditions before choosing."),
+        ("Unit Linked Plans", "unit-linked-plans", "Explore life cover combined with market-linked investment options. Fund values can rise or fall with market performance. Review charges, lock-in periods and risks." )]),
     ("Loans", "loans", [
         ("Personal Loan", "personal-loan", "Enquire about personal borrowing options."),
         ("Home Loan", "home-loan", "Explore financing options for your home."),
@@ -65,7 +69,7 @@ def shell(title, desc, body):
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#073b30"><meta name="description" content="{e(desc)}"><title>{e(title)} | Kaizen Finserv</title><link rel="stylesheet" href="/styles.css"></head><body>{header()}<main>{body}</main>{footer()}<dialog class="enquiry-dialog" aria-labelledby="dialog-title"><div class="dialog-inner"><button class="dialog-close" type="button" aria-label="Close enquiry form">×</button><div class="eyebrow"><i></i> KAIZEN FINSERV</div><h2 id="dialog-title">Service enquiry</h2>{form()}</div></dialog><script src="/site.js"></script></body></html>'''
 
 def service_image(slug):
-    if slug in {s for _, s, _ in ALL[:12]}:
+    if (ROOT / 'assets' / f'{slug}.webp').is_file():
         return f'/assets/{slug}.webp'
     return '/assets/kaizen-clean-5.webp'
 
@@ -143,10 +147,28 @@ def capitalize_service_names(document):
     parts = re.split(r'(<[^>]*>)', document)
     return ''.join(part if part.startswith('<') else token.sub(capitalize_word, part) for part in parts)
 
+PLAN_DETAILS = {
+    "term-plans": [
+        ("Family Protection", "Choose a cover amount and policy term based on your family’s financial responsibilities."),
+        ("Flexible Choices", "Explore available premium payment options and optional riders. Benefits depend on the insurer and policy terms.")],
+    "pension-plans": [
+        ("Retirement Planning", "Build a plan around your desired retirement age and future income needs."),
+        ("Payout Options", "Discuss available annuity and payout choices, including their conditions and costs.")],
+    "guaranteed-return-plans": [
+        ("Planned Benefits", "Review the guaranteed benefits stated in the policy and the conditions for receiving them."),
+        ("Long-Term Savings", "Compare premium commitments, maturity benefits and surrender terms before deciding.")],
+    "unit-linked-plans": [
+        ("Cover And Investment", "Explore policies that combine life cover with investment in selected funds."),
+        ("Market-Linked Growth", "Fund values fluctuate with market performance. Review fund choices, charges and the lock-in period. Returns are not guaranteed.")]
+}
+
 def main():
     (ROOT/'index.html').write_text(capitalize_service_names(home()))
     for name, slug, desc in ALL:
         body = f'<section class="service-detail"><img src="{service_image(slug)}" alt="{e(name)}"><div><h2>Enquire about {e(name)}</h2><p>{e(desc)}</p>{enquiry_button(name)}</div></section>'
+        if slug in PLAN_DETAILS:
+            details = ''.join(f'<article><h3>{e(title)}</h3><p>{e(text)}</p></article>' for title, text in PLAN_DETAILS[slug])
+            body = f'<section class="service-detail"><img src="{service_image(slug)}" alt="{e(name)}"><div><h2>{e(name)}</h2><p>{e(desc)}</p>{enquiry_button(name)}</div></section><section class="plan-details"><h2>Plan Highlights</h2><div class="steps-grid">{details}</div><p>Benefits, Eligibility And Costs Depend On The Insurer’s Policy Terms. Review The Policy Documents Before Applying.</p></section>'
         write(slug, page(name, desc, body))
     for group, slug, entries in GROUPS:
         write(slug, page(group, f'Explore {group} services from Kaizen Finserv.', cards([(group,*item) for item in entries]) + cta()))
