@@ -40,3 +40,6 @@
 /* Keep navigation visible while the page scrolls. */
 .header{position:sticky;top:0;z-index:20;box-shadow:0 3px 12px #06291f12}
 html{scroll-padding-top:90px}
+.float-instagram{background:linear-gradient(125deg,#833ab4,#c13584 48%,#e1306c 70%,#b85a16)}
+.float-facebook{background:#1877f2}
+@media(max-height:520px){.floating-contact{gap:6px;bottom:8px;right:8px}.floating-contact a{min-height:38px;padding:6px 10px}.floating-contact svg{width:22px;height:22px}}
